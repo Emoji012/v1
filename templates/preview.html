@@ -1,10 +1,43 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>数据预览</h2>
 
+    <h3>处理数据</h3>
+
+    <form method="post" action="{{ url_for('process') }}">
+        <div>
+            <label for="column">请选择要操作的列</label>
+            <select id="column" name="column" required>
+                {% for column in columns %}
+                    <option value="{{ column }}">{{ column }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="action">请选择要执行的操作</label>
+            <p>请根据所选列的类型选择相应的操作，否则可能无法正确执行</p>
+            <select id="action" name="action" required>
+                <option value="fill_empty">向所选列填入指定内容</option>
+                <option value="strip">文本操作：去除文本中的首尾的空格</option>
+                <option value="upper">文本操作：将文本转化为大写</option>
+                <option value="lower">文本操作：将文本转化为小写</option>
+                <option value="add">数值操作：将所选数据加上指定数值</option>
+                <option value="multiply">数值操作：将所选数据乘以指定数值</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="value">请输入要填入的内容或要加/乘的数值（仅在相应操作下有效）</label>
+            <input type="text" id="value" name="value" placeholder="例如 hello, 123">
+        </div>
+
+        <button type="submit">执行所选</button>
+    </form>
+
+        <h2>数据预览</h2>
     <p> 当前数据共有{{ row_count }} 行，{{ column_count }} 列  </p>
-    <p>将预览前10行代码</p>
+    <p>将预览前10行数据</p>
 
         <table border="1">
             <thead>
