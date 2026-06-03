@@ -11,6 +11,8 @@ app.secret_key = "dev-secret-key"
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_FOLDER = BASE_DIR / "uploads"
 UPLOAD_FOLDER.mkdir(exist_ok=True)
+PROCESSED_FOLDER = BASE_DIR / "processed"
+PROCESSED_FOLDER.mkdir(exist_ok=True)
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() == "csv"
@@ -112,14 +114,18 @@ def process():
         )
 
     df[column] = process_data(df[column], action, value)
+    result_filename = f"processed_{uuid4().hex}.csv"
+    result_path = PROCESSED_FOLDER / result_filename
+    df.to_csv(result_path, index=False,encoding="utf-8-sig")
 
     return render_template(
-        "preview.html",
+        "result.html",
         columns = df.columns.tolist(),
         rows = df.head(10).to_dict(orient="records"),
         row_count = len(df),
         column_count = len(df.columns),
+        filename = result_filename,
     )
-
+    
 if __name__ == "__main__":
     app.run(debug=True)
