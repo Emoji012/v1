@@ -1,6 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 from pathlib import Path
 from uuid import uuid4
+
+import pandas as pd
+
 
 app=Flask(__name__)
 app.secret_key = "dev-secret-key"
@@ -11,6 +14,20 @@ UPLOAD_FOLDER.mkdir(exist_ok=True)
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() == "csv"
+
+def load_dataframe(file_path):
+    return pd.read_csv(file_path)
+
+def get_current_file():
+    filename = session.get("current_file")
+    if not filename:
+        return None
+    
+    file_path = Path(filename)
+    if not file_path.exists():
+        session.pop("current_file", None)
+        return None
+    return file_path
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -27,9 +44,13 @@ def index():
         save_path = UPLOAD_FOLDER / filename
         uploaded_file.save(save_path)
 
+        session["current_file"] = str(save_path)
+
         return redirect(url_for("index"))
     
     return render_template("index.html")
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
