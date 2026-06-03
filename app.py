@@ -29,6 +29,30 @@ def get_current_file():
         return None
     return file_path
 
+# 核心数据处理函数，根据用户选择的操作对数据进行相应处理
+def process_data(series,action,value):
+    if action == "strip":
+        return series.astype(str).str.strip()
+    
+    if action == "upper":
+        return series.astype(str).str.upper()
+    
+    if action == "lower":
+        return series.astype(str).str.lower()
+    
+    if action == "fill_empty":
+        return series.fillna(value or "")
+    
+    if action == "add":
+        number = float(value or 0)
+        return pd.to_numeric(series, errors="coerce") + number
+    
+    if action == "multiply":
+        number = float(value or 1)
+        return pd.to_numeric(series, errors="coerce") * number
+    
+    return series
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -65,6 +89,37 @@ def preview():
         column_count = len(df.columns),
     )
 
+@app.route("/process", methods=["POST"])
+def process():
+    current_file = get_current_file()
+    if current_file is None:
+        return redirect(url_for("index"))
+    
+    column = request.form.get("column")
+    action = request.form.get("action")
+    value = request.form.get("value", "")
+
+    df = load_dataframe(current_file)
+
+    if column not in df.columns:
+        return render_template(
+            "preview.html",
+            columns = df.columns.tolist(),
+            rows = df.head(10).to_dict(orient="records"),
+            row_count = len(df),
+            column_count = len(df.columns),
+            error = "列名无效，请选择有效的列"
+        )
+
+    df[column] = process_data(df[column], action, value)
+
+    return render_template(
+        "preview.html",
+        columns = df.columns.tolist(),
+        rows = df.head(10).to_dict(orient="records"),
+        row_count = len(df),
+        column_count = len(df.columns),
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)

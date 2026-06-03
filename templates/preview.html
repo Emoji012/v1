@@ -4,6 +4,10 @@
 
     <h3>处理数据</h3>
 
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
     <form method="post" action="{{ url_for('process') }}">
         <div>
             <label for="column">请选择要操作的列</label>
