@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, send_from_directory
 from pathlib import Path
 from uuid import uuid4
 
@@ -126,6 +126,10 @@ def process():
         column_count = len(df.columns),
         filename = result_filename,
     )
-    
+
+@app.route("/download/<filename>")
+def download(filename):
+    return send_from_directory(PROCESSED_FOLDER, filename, as_attachment=True)
+
 if __name__ == "__main__":
     app.run(debug=True)
