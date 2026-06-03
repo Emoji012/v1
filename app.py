@@ -46,10 +46,24 @@ def index():
 
         session["current_file"] = str(save_path)
 
-        return redirect(url_for("index"))
+        return redirect(url_for("preview"))
     
     return render_template("index.html")
 
+@app.route("/preview")
+def preview():
+    current_file = get_current_file()
+    if current_file is None:
+        return redirect(url_for("index"))
+    df = load_dataframe(current_file)
+    
+    return render_template(
+        "preview.html",
+        columns = df.columns.tolist(),
+        rows = df.head(10).to_dict(orient="records"),
+        row_count = len(df),
+        column_count = len(df.columns),
+    )
 
 
 if __name__ == "__main__":
