@@ -1,0 +1,41 @@
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: aliceblue;
+}
+
+.header{
+    background-color: steelblue;
+    border-bottom: 1px solid black;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.main{
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+form{
+    margin-bottom: 20px;
+
+}
+
+input,
+select,
+button {
+    margin: 6px 0;
+    padding: 6px;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: aliceblue;
+}
+
+th,
+td{
+    padding: 8px;
+}
