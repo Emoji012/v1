@@ -118,6 +118,9 @@ def process():
     result_path = PROCESSED_FOLDER / result_filename
     df.to_csv(result_path, index=False,encoding="utf-8-sig")
 
+    session["current_file"] = str(result_path)
+    
+
     return render_template(
         "result.html",
         columns = df.columns.tolist(),
