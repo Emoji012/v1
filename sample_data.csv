@@ -1,0 +1,21 @@
+name,score,city,department
+" Alice ",90,Beijing,Sales
+Bob,82,Shanghai,Engineering
+Cindy,,Guangzhou,Marketing
+" David ",76,Shenzhen,Sales
+Eva,88,Beijing,Engineering
+" Frank ",65,Shanghai,Support
+Grace,91,Guangzhou,Marketing
+Henry,,Shenzhen,Sales
+" Ivy ",73,Beijing,Support
+Jack,85,Shanghai,Engineering
+Kelly,79,Guangzhou,Marketing
+" Leo ",68,Shenzhen,Support
+Mia,94,Beijing,Sales
+Nick,,Shanghai,Engineering
+" Olivia ",87,Guangzhou,Marketing
+Paul,70,Shenzhen,Support
+Queen,92,Beijing,Sales
+" Ryan ",81,Shanghai,Engineering
+Sophia,77,Guangzhou,Marketing
+Tom,89,Shenzhen,Support
