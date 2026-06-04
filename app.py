@@ -113,9 +113,22 @@ def process():
             error = "列名无效，请选择有效的列"
         )
 
-    session["previous_file"] = str(current_file)
+    try:
+        df[column] = process_data(df[column], action, value)
+    
+    except ValueError:
+        return render_template(
+            "preview.html",
+            columns = df.columns.tolist(),
+            rows = df.head(10).to_dict(orient="records"),
+            row_count = len(df),
+            column_count = len(df.columns),
+            error = "数值处理操作需要一个有效的数字作为参数"
+        )
 
-    df[column] = process_data(df[column], action, value)
+    # 记录当前文件路径，以便后续撤销操作
+    session["previous_file"] = str(current_file)
+    
     result_filename = f"processed_{uuid4().hex}.csv"
     result_path = PROCESSED_FOLDER / result_filename
     df.to_csv(result_path, index=False,encoding="utf-8-sig")
