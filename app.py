@@ -113,13 +113,14 @@ def process():
             error = "列名无效，请选择有效的列"
         )
 
+    session["previous_file"] = str(current_file)
+
     df[column] = process_data(df[column], action, value)
     result_filename = f"processed_{uuid4().hex}.csv"
     result_path = PROCESSED_FOLDER / result_filename
     df.to_csv(result_path, index=False,encoding="utf-8-sig")
 
     session["current_file"] = str(result_path)
-    
 
     return render_template(
         "result.html",
@@ -133,6 +134,16 @@ def process():
 @app.route("/download/<filename>")
 def download(filename):
     return send_from_directory(PROCESSED_FOLDER, filename, as_attachment=True)
+
+@app.route("/undo")
+def undo():
+    previous_file = session.get("previous_file")
+
+    if previous_file:
+        session["current_file"] = previous_file
+        session.pop("previous_file", None)
+    
+    return redirect(url_for("preview"))
 
 if __name__ == "__main__":
     app.run(debug=True)

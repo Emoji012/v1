@@ -29,8 +29,10 @@
     <p>
         <a href="{{ url_for('preview') }}">继续处理当前数据</a>
     </p>
-
+    <p>
+        <a href="{{ url_for('undo') }}">撤销本次操作</a>
+    </p>
     <p>
         <a href="{{ url_for('index') }}">上传新数据</a>
-    </p>
+    </p> 
 {% endblock %}
